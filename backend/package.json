@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js",
+    "dev": "node --watch src/dev.js",
+"start": "node src/dev.js",
     "migrate": "node src/migrate.js",
     "seed": "node src/seed.js"
   },
