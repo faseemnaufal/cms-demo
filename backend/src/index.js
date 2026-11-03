@@ -51,5 +51,6 @@ await app.register(publicRoutes);
 
 app.get('/health', async () => ({ ok: true }));
 
-await migrate();
+// Tables already exist (npm run seed creates them), so don't block startup on the database
+migrate().catch((err) => console.error('Startup migration failed:', err.message));
 await app.listen({ port: Number(process.env.PORT) || 1338, host: '0.0.0.0' });
